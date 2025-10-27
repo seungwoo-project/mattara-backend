@@ -89,9 +89,9 @@ services:
 #    networks:
 #      - mattara-network
 
-networks:
-  mattara-network:
-    driver: bridge
+#networks:
+#  mattara-network:
+#    driver: bridge
 
 volumes:
   postgres-data:
