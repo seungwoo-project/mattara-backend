@@ -8,13 +8,13 @@ services:
     environment:
       POSTGRES_DB: mattara
       POSTGRES_USER: mattara
-      POSTGRES_PASSWORD: mattara123
+      POSTGRES_PASSWORD: test
       TZ: Asia/Seoul
     ports:
       - "5432:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
-      - ./docker/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+#      - ./docker/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U mattara"]
       interval: 10s
@@ -89,9 +89,9 @@ services:
 #    networks:
 #      - mattara-network
 
-#networks:
-#  mattara-network:
-#    driver: bridge
+networks:
+  mattara-network:
+    driver: bridge
 
 volumes:
   postgres-data:
