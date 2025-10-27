@@ -1,1 +1,102 @@
-..
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: mattara-postgres
+    environment:
+      POSTGRES_DB: mattara
+      POSTGRES_USER: mattara
+      POSTGRES_PASSWORD: mattara123
+      TZ: Asia/Seoul
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mattara"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - mattara-network
+
+#  # Redis Cache
+#  redis:
+#    image: redis:7-alpine
+#    container_name: mattara-redis
+#    command: redis-server --appendonly yes --requirepass mattara123
+#    ports:
+#      - "6379:6379"
+#    volumes:
+#      - redis-data:/data
+#    healthcheck:
+#      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+#      interval: 10s
+#      timeout: 5s
+#      retries: 5
+#    networks:
+#      - mattara-network
+#
+#  # Elasticsearch (선택적 - 검색 기능 구현 시)
+#  elasticsearch:
+#    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.0
+#    container_name: mattara-elasticsearch
+#    environment:
+#      - discovery.type=single-node
+#      - xpack.security.enabled=false
+#      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+#      - TZ=Asia/Seoul
+#    ports:
+#      - "9200:9200"
+#      - "9300:9300"
+#    volumes:
+#      - es-data:/usr/share/elasticsearch/data
+#    healthcheck:
+#      test: ["CMD-SHELL", "curl -f http://localhost:9200/_cluster/health || exit 1"]
+#      interval: 30s
+#      timeout: 10s
+#      retries: 5
+#    networks:
+#      - mattara-network
+#
+#  # Kibana (Elasticsearch 관리 도구 - 선택적)
+#  kibana:
+#    image: docker.elastic.co/kibana/kibana:8.11.0
+#    container_name: mattara-kibana
+#    environment:
+#      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+#      - TZ=Asia/Seoul
+#    ports:
+#      - "5601:5601"
+#    depends_on:
+#      - elasticsearch
+#    networks:
+#      - mattara-network
+#
+#  # Redis Commander (Redis 관리 도구 - 선택적)
+#  redis-commander:
+#    image: rediscommander/redis-commander:latest
+#    container_name: mattara-redis-commander
+#    environment:
+#      - REDIS_HOSTS=local:redis:6379:0:mattara123
+#    ports:
+#      - "8081:8081"
+#    depends_on:
+#      - redis
+#    networks:
+#      - mattara-network
+
+networks:
+  mattara-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
+    driver: local
+#  redis-data:
+#    driver: local
+#  es-data:
+#    driver: local
