@@ -4,7 +4,7 @@
 
 ## 기술 스택
 - Java 17
-- Spring Boot 3.2.0
+- Spring Boot 3.5.7
 - PostgreSQL
 - Redis
 - JWT
@@ -23,5 +23,6 @@ docker-compose up -d
 http://localhost:8080/swagger-ui.html
 
 ## 팀원
-- 리드 개발자: 마은아
-- 개발자: 이승우
+- 백엔드
+  - 리드 개발자: 마은아
+  - 개발자: 이승우
